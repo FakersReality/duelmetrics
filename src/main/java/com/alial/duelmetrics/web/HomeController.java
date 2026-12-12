@@ -867,5 +867,19 @@ public class HomeController {
             List<DeckCardView> extraCards,
             List<DeckCardView> sideCards
     ) {
-    }
+    }@org.springframework.web.bind.annotation.ExceptionHandler(
+        YgoCardClient.CardLookupException.class
+)
+public String handleCardLookupFailure(
+        YgoCardClient.CardLookupException exception,
+        Model model
+) {
+    org.slf4j.LoggerFactory
+            .getLogger(HomeController.class)
+            .warn("Deck card lookup failed", exception);
+
+    model.addAttribute("errorMessage", exception.getMessage());
+
+    return "index";
+}
 }
